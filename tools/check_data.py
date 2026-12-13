@@ -101,6 +101,20 @@ def main():
             terpakai.add("dp")
 
     id_produk = [p.get("id") for p in produk]
+
+    # foto opsional: kalau diisi, filenya harus benar-benar ada
+    def cek_foto(obj, label):
+        f = obj.get("foto")
+        if not f:
+            return
+        if not isinstance(f, str) or not f.startswith("assets/img/"):
+            galat.append(f"{label} '{obj.get('id')}': foto harus berupa path 'assets/img/...' — sekarang {f!r}")
+            return
+        if not (ROOT / f).is_file():
+            galat.append(f"{label} '{obj.get('id')}': file foto tidak ada — {f}")
+
+    for p in produk:
+        cek_foto(p, "barang")
     if len(set(id_produk)) != len(id_produk):
         galat.append("ada id barang yang dipakai dua kali")
 
@@ -138,6 +152,7 @@ def main():
                 f"paket '{b.get('id')}' tidak lebih murah dari harga satuan "
                 f"({harga:,} vs {satuan:,})".replace(",", ".")
             )
+        cek_foto(b, "paket")
         hemat = satuan - harga
         print(f"  {b.get('id'):<24}{harga:>9,}  satuan {satuan:>9,}  hemat {hemat:>7,} ({hemat * 100 // satuan}%)"
               .replace(",", "."))

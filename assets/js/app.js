@@ -352,7 +352,7 @@
         return;
       }
       if (!waReady()) {
-        toast("Nomor WhatsApp admin belum diisi di assets/js/data.js");
+        toast("Pengiriman WhatsApp belum aktif. Pakai “Salin daftar pesanan” lalu kirim ke admin.");
         return;
       }
       openWa(message(f));

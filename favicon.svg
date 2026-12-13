@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="TeleHub Student">
+  <rect width="32" height="32" rx="7" fill="#13201B"/>
+  <g stroke="#F3F1EA" stroke-width="1.5" fill="none" stroke-linecap="round">
+    <circle cx="16" cy="16" r="8.4" opacity=".3"/>
+    <path d="M16 7.6V12.4M16 19.6v4.8M7.6 16h4.8M19.6 16h4.8"/>
+  </g>
+  <circle cx="16" cy="16" r="3.1" fill="#2E9C74"/>
+</svg>

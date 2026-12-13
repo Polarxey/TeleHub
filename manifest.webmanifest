@@ -1,0 +1,14 @@
+{
+  "name": "TeleHub Student — Katalog Komponen",
+  "short_name": "TeleHub",
+  "description": "Pre-order komponen elektronika untuk mahasiswa POLBAN. Serah terima di kampus, tanpa ongkos kirim.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F1EA",
+  "theme_color": "#F3F1EA",
+  "lang": "id",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

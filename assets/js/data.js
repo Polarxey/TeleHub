@@ -30,7 +30,7 @@ window.TELEHUB = {
   kategori: [
     { id: "rf",     nama: "Konektor & RF",    singkat: "RF" },
     { id: "pasif",  nama: "Komponen pasif",   singkat: "Pasif" },
-    { id: "logika", nama: "IC logika",        singkat: "Logika" },
+    { id: "logika", nama: "IC GATE",           singkat: "GATE" },
     { id: "pcb",    nama: "PCB & prototyping", singkat: "PCB" },
     { id: "daya",   nama: "Baterai",          singkat: "Baterai" },
     { id: "mcu",    nama: "Mikrokontroler",   singkat: "Mikro" }

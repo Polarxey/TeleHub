@@ -73,11 +73,17 @@
   }
 
   /* ---------- kotak foto (kosong sampai ada file) ---------- */
+  // Sampai foto asli tersedia, kotak diisi lambang POLBAN supaya tidak kosong.
+  var FOTO_SEMENTARA = "assets/img/polban.png";
   function photoHTML(obj, cls) {
     var src = obj.foto ? String(obj.foto) : "";
-    if (!src) return '<div class="' + cls + '" aria-hidden="true"></div>';
-    return '<div class="' + cls + '">' +
-      '<img src="' + esc(src) + '" alt="' + esc(obj.nama) + '" loading="lazy" decoding="async" width="600" height="450">' +
+    if (src) {
+      return '<div class="' + cls + '">' +
+        '<img src="' + esc(src) + '" alt="' + esc(obj.nama) + '" loading="lazy" decoding="async" width="600" height="450">' +
+        "</div>";
+    }
+    return '<div class="' + cls + ' is-placeholder" aria-hidden="true">' +
+      '<img src="' + FOTO_SEMENTARA + '" alt="" width="168" height="240" loading="lazy" decoding="async">' +
       "</div>";
   }
 
@@ -170,14 +176,14 @@
   function renderBundles() {
     var box = $("[data-bundles]");
     box.innerHTML = D.bundling.map(function (b, bi) {
-      var wide = bi === D.bundling.length - 1 ? " pack--wide" : "";
+
       var isi = b.isi.map(function (it) {
         var p = produkById[it.id];
         if (!p) return "";
         return "<li><span>" + esc(p.nama) + "</span><span>" + (it.qty > 1 ? "×" + it.qty : "") + "</span></li>";
       }).join("");
       var pct = Math.round((b._hemat / b._satuan) * 100);
-      return '<article class="pack' + (b.unggulan ? " pack--top" : "") + wide + (cart[b.id] ? " is-in" : "") + '" data-bundle="' + b.id + '">' +
+      return '<article class="pack' + (b.unggulan ? " pack--top" : "") + (cart[b.id] ? " is-in" : "") + '" data-bundle="' + b.id + '">' +
         photoHTML(b, "pack__photo") +
         (b.unggulan ? '<span class="pack__flag">Paling lengkap</span>' : "") +
         '<div class="pack__body">' +

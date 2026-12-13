@@ -193,9 +193,8 @@
           '<div class="pack__foot">' +
             '<div class="pack__prices">' +
               '<span class="pack__now"><small>Rp</small>' + num(b.harga) + "</span>" +
-              '<span class="pack__was">' + rp(b._satuan) + "</span>" +
             "</div>" +
-            '<span class="pack__save">Hemat ' + rp(b._hemat) + " · " + pct + "%</span>" +
+            '<p class="pack__satuan">Beli satuan ' + rp(b._satuan) + " · hemat " + rp(b._hemat) + " (" + pct + "%)</p>" +
             '<div data-ctl="' + b.id + '">' + ctlHTML(b.id) + "</div>" +
           "</div>" +
         "</div>" +

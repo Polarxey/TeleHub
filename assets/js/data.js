@@ -1,21 +1,9 @@
-/* =====================================================================
-   TeleHub Student — data katalog
-   ---------------------------------------------------------------------
-   SEMUA HARGA ADA DI FILE INI. Ubah di sini, halaman ikut berubah.
-   Setelah mengubah, jalankan:  python tools/check_data.py
-   ===================================================================== */
-
 window.TELEHUB = {
 
   toko: {
     nama: "TeleHub Student",
     ringkas: "Pre-order komponen elektronika, serah terima di kampus.",
-    // -----------------------------------------------------------------
-    // GANTI NOMOR INI. Format internasional, tanpa "+", tanpa spasi,
-    // tanpa tanda hubung. Contoh: 628123456789
-    // Selama masih ada huruf X, tombol pesan akan menolak jalan.
-    // -----------------------------------------------------------------
-    wa: "62812XXXXXXXX",
+    wa: "62812XXXXXXXX",   // nomor admin: 62… tanpa +, tanpa spasi. Hapus baris ini = tombol pesan mati.
     jam: "Senin–Jumat, 07.00–18.00 WIB",
     lokasi: "Kampus POLBAN, Gegerkalong Hilir, Bandung Barat",
     diperbarui: "13 Desember 2026",

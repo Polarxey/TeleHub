@@ -214,6 +214,15 @@ a{color:inherit;text-decoration:none}
 .pack .add,.pack .qty{width:100%;justify-content:center}
 .pack .qty button{flex:1}
 
+/* ---------- tabel kredit foto ---------- */
+.kredit{border:1px solid var(--line-2);border-radius:var(--r);overflow-x:auto;background:#fff;margin-top:1rem}
+.kredit table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:38rem}
+.kredit th,.kredit td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+.kredit th{background:var(--wash);font-weight:600;font-size:.78rem;color:var(--muted)}
+.kredit tr:last-child td{border-bottom:0}
+.kredit a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.kredit__note{font-size:.84rem;color:var(--muted);margin-top:1rem;max-width:62ch}
+
 /* ---------- kaki ---------- */
 .foot{background:var(--dark);color:#C3CADA;padding-block:2rem 1.2rem}
 .foot__in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);padding-bottom:1.6rem;border-bottom:1px solid rgba(195,202,218,.18)}

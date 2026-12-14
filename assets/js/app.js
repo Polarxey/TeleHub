@@ -75,11 +75,12 @@
   /* ---------- kotak foto (kosong sampai ada file) ---------- */
   // Sampai foto asli tersedia, kotak diisi lambang POLBAN supaya tidak kosong.
   var FOTO_SEMENTARA = "assets/img/polban.png";
-  function photoHTML(obj, cls) {
+  function photoHTML(obj, cls, eager) {
     var src = obj.foto ? String(obj.foto) : "";
     if (src) {
       return '<div class="' + cls + '">' +
-        '<img src="' + esc(src) + '" alt="' + esc(obj.nama) + '" loading="lazy" decoding="async" width="600" height="450">' +
+        '<img src="' + esc(src) + '" alt="' + esc(obj.nama) + '" loading="' + (eager ? "eager" : "lazy") +
+        '" decoding="async" width="600" height="450">' +
         "</div>";
     }
     return '<div class="' + cls + ' is-placeholder" aria-hidden="true">' +
@@ -127,12 +128,11 @@
       "</div>";
   }
 
-  function cardHTML(p) {
+  function cardHTML(p, eager) {
     var badges = "";
-    if (p.populer) badges += '<span class="item__badge">Paling dicari</span>';
     if (p.dp) badges += '<span class="item__badge item__badge--dp">Perlu DP</span>';
     return '<article class="item' + (cart[p.id] ? " is-in" : "") + '" data-card="' + p.id + '">' +
-      photoHTML(p, "item__photo") +
+      photoHTML(p, "item__photo", eager) +
       '<div class="item__body">' +
         '<p class="item__cat">' + esc(kategoriNama(p.kategori)) + "</p>" +
         '<h3 class="item__name">' + nm(p.nama) + "</h3>" +
@@ -149,7 +149,7 @@
 
   function renderCatalog() {
     var list = sorted(D.produk.filter(match));
-    grid.innerHTML = list.map(cardHTML).join("");
+    grid.innerHTML = list.map(function (p, i) { return cardHTML(p, i < 8); }).join("");
     emptyEl.hidden = list.length > 0;
     statusEl.textContent = list.length + " barang ditampilkan" + (state.q ? ' untuk pencarian "' + state.q + '"' : "");
   }

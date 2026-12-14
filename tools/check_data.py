@@ -72,8 +72,9 @@ def main():
         saran.append("toko.wa masih placeholder — ganti dengan nomor admin asli")
     elif not re.fullmatch(r"62\d{8,14}", angka):
         galat.append(f"toko.wa '{wa}' tidak sesuai format: 62 lalu 8–14 angka, tanpa + dan spasi")
+    wa_siap = bool(re.fullmatch(r"62\d{8,14}", angka)) and "X" not in wa.upper()
     print(f"  nama    : {toko.get('nama')}")
-    print(f"  wa      : {wa}  ({'siap' if re.fullmatch(r'62\\d{8,14}', angka) and 'X' not in wa.upper() else 'BELUM SIAP'})")
+    print(f"  wa      : {wa}  ({'siap' if wa_siap else 'BELUM SIAP'})")
     print(f"  titik   : {len(toko.get('titikTemu', []))} pilihan")
 
     # ---------- kategori ----------

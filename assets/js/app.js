@@ -251,13 +251,17 @@
     });
   }
 
-  var toastTimer;
-  function toast(msg) {
+  var toastTimer, toastAction = null;
+  function toast(msg, action) {
     var t = $("[data-toast]");
-    t.textContent = msg;
+    toastAction = action || null;
+    t.innerHTML = esc(msg) + (action ? ' <button class="toast__btn" type="button" data-toast-action>Urungkan</button>' : "");
     t.classList.add("is-on");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove("is-on"); }, 2400);
+    toastTimer = setTimeout(function () {
+      t.classList.remove("is-on");
+      toastAction = null;
+    }, action ? 7000 : 2400);
   }
 
   /* ---------- pesan WhatsApp ---------- */
@@ -356,7 +360,18 @@
       }
       simpanForm();
       openWa(message(f));
-      toast("Pesan sudah terisi di WhatsApp. Tinggal tekan kirim.");
+
+      // kosongkan keranjang, tapi simpan salinannya untuk "Urungkan"
+      var salinan = JSON.parse(JSON.stringify(cart));
+      cart = {};
+      save();
+      paint();
+      toast("Pesan terisi di WhatsApp. Keranjang dikosongkan.", function () {
+        cart = salinan;
+        save();
+        paint();
+        toast("Pesanan dikembalikan ke keranjang.");
+      });
     });
 
     // Enter di nama / titik temu = kirim; Enter di catatan tetap baris baru
@@ -451,6 +466,10 @@
 
   /* ---------- klik ---------- */
   document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-toast-action]")) {
+      if (toastAction) { var fn = toastAction; toastAction = null; fn(); }
+      return;
+    }
     var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-remove],[data-cat],[data-reset],[data-tray-toggle],[data-tray-close],[data-scrim]");
     if (!t) return;
     if (t.hasAttribute("data-add")) { e.preventDefault(); add(t.getAttribute("data-add"), 1); return; }

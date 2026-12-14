@@ -3,7 +3,8 @@ window.TELEHUB = {
   toko: {
     nama: "TeleHub Student",
     ringkas: "Pre-order komponen elektronika, serah terima di kampus.",
-    wa: "62812XXXXXXXX",   // nomor admin: 62… tanpa +, tanpa spasi. Hapus baris ini = tombol pesan mati.
+    // Nomor WhatsApp admin. Format 62… tanpa +, tanpa spasi.
+    wa: "62812XXXXXXXX",
     jam: "Senin–Jumat, 07.00–18.00 WIB",
     lokasi: "Kampus POLBAN, Gegerkalong Hilir, Bandung Barat",
     diperbarui: "13 Desember 2026",

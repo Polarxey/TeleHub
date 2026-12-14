@@ -307,6 +307,13 @@
   }
 
   /* ---------- formulir ---------- */
+  var FORM_KEY = "telehub.form.v1";
+  function simpanForm() {
+    try {
+      localStorage.setItem(FORM_KEY, JSON.stringify({ nama: $("#nama").value, temu: $("#temu").value }));
+    } catch (e) {}
+  }
+
   function initForm() {
     var sel = $("#temu");
     TOKO.titikTemu.forEach(function (t) {
@@ -316,6 +323,17 @@
     });
 
     var nama = $("#nama");
+
+    // isi lagi nama & titik temu dari pesanan sebelumnya
+    try {
+      var f = JSON.parse(localStorage.getItem(FORM_KEY) || "{}");
+      if (f.nama) nama.value = f.nama;
+      if (f.temu) sel.value = f.temu;
+    } catch (e) {}
+
+    nama.addEventListener("change", simpanForm);
+    sel.addEventListener("change", simpanForm);
+
     nama.addEventListener("input", function () {
       if (nama.value.trim()) {
         nama.closest(".field").classList.remove("has-err");
@@ -336,8 +354,9 @@
         toast("Pengiriman WhatsApp belum aktif. Pakai “Salin daftar pesanan” lalu kirim ke admin.");
         return;
       }
+      simpanForm();
       openWa(message(f));
-      toast("Pesanan dibuka di WhatsApp. Tekan kirim di sana.");
+      toast("Pesan sudah terisi di WhatsApp. Tinggal tekan kirim.");
     });
 
     // Enter di nama / titik temu = kirim; Enter di catatan tetap baris baru
